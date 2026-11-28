@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HT.QLCL | Hệ thống Quản lý Chất lượng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      color: #1a202c;
+    }
+    .header {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: white;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(15, 118, 110, 0.25);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: #0f766e;
+    }
+    .logo-text h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .logo-text p {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 24px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      transition: all 0.25s ease;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(15, 118, 110, 0.15);
+      border-color: #99f6e4;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    .icon-lib { background: #ccfbf1; }
+    .icon-gemba { background: #dbeafe; }
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .card-desc {
+      font-size: 13.5px;
+      color: #64748b;
+      line-height: 1.5;
+      margin-top: 3px;
+    }
+    .card-btn {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: white;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14.5px;
+      transition: all 0.2s;
+    }
+    .card-btn:hover {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      transform: scale(1.02);
+    }
+    .footer {
+      text-align: center;
+      padding: 32px;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">QL</div>
+      <div class="logo-text">
+        <h1>HT.QLCL</h1>
+        <p>Hệ thống Quản lý Chất lượng · TBS Group</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section-title">Ứng dụng</div>
+    
+    <div class="cards">
+      <!-- Card Thư viện QLCL -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-lib">📚</div>
+          <div>
+            <div class="card-title">Thư viện QLCL</div>
+            <div class="card-desc">Tiêu chuẩn, quy trình, biểu mẫu & tài liệu tham chiếu theo từng brand</div>
+          </div>
+        </div>
+        <a class="card-btn" href="https://script.google.com/macros/s/AKfycbwQ59nBbWT3rkPXKzCH8E3AfUTfm4pnHuYPXFnHEBc3AYaxKtz9_ZW1550oG2bbqdujOA/exec" target="_blank">
+          Vào App →
+        </a>
+      </div>
+
+      <!-- Card Gemba QLCL -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-gemba">📊</div>
+          <div>
+            <div class="card-title">Gemba QLCL</div>
+            <div class="card-desc">Theo dõi & phân tích dữ liệu chất lượng theo thời gian thực</div>
+          </div>
+        </div>
+        <a class="card-btn" href="https://script.google.com/macros/s/AKfycbxjDeF2vAxCupSW58IaNU1XDMCLgV16FBQ9dLDMSdI8kpzs7TBwptoGadCwMWieTHGj/exec" target="_blank">
+          Vào App →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2026 HT.QLCL · TBS Group
+  </div>
+</body>
+</html>
