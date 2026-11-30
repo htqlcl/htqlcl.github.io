@@ -8,157 +8,77 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --green-900: #14532d;
-      --green-700: #15803d;
-      --green-600: #16a34a;
-      --green-500: #22c55e;
-      --green-100: #dcfce7;
-      --ink: #1a1a1a;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --bg: #f7f8fa;
+      --green-900: #14532d; --green-700: #15803d; --green-600: #16a34a; --green-500: #22c55e; --green-100: #dcfce7;
+      --ink: #1a1a1a; --muted: #6b7280; --border: #e5e7eb; --bg: #f7f8fa; --red: #dc2626; --amb: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-    }
-    .header {
-      background: linear-gradient(135deg, #0f2e1c 0%, #14532d 60%, #15803d 100%);
-      color: #fff;
-      padding: 22px 40px;
-      display: flex;
-      align-items: center;
-      box-shadow: 0 4px 20px rgba(15, 46, 28, 0.3);
-    }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .brand-tbs {
-      font-weight: 900;
-      font-size: 22px;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
-    }
-    .brand-tbs span {
-      display: block;
-      font-size: 9px;
-      font-weight: 700;
-      opacity: 0.75;
-      letter-spacing: 1.2px;
-    }
-    .brand-sep {
-      width: 1px;
-      height: 32px;
-      background: rgba(255,255,255,0.3);
-    }
-    .brand-title {
-      font-weight: 800;
-      font-size: 22px;
-    }
-    .brand-title small {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      opacity: 0.85;
-      margin-top: 2px;
-    }
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 48px 24px 60px;
-    }
-    .section-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      margin-bottom: 20px;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-    .card {
-      background: #fff;
-      border-radius: 18px;
-      padding: 28px;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      transition: all 0.22s ease;
-    }
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 32px rgba(20, 83, 45, 0.12);
-      border-color: #bbf7d0;
-    }
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-    }
-    .card-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      flex-shrink: 0;
-    }
-    .icon-lib   { background: #dcfce7; }
-    .icon-gemba { background: #dbeafe; }
-    .icon-ds    { background: #fef3c7; }
-    .card-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-    .card-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .card-btn {
-      margin-top: auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--green-600), var(--green-500));
-      color: #fff;
-      text-decoration: none;
-      padding: 13px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14.5px;
-      transition: all 0.2s;
-    }
-    .card-btn:hover {
-      background: linear-gradient(135deg, var(--green-700), var(--green-600));
-      transform: scale(1.02);
-    }
-    .footer {
-      text-align: center;
-      padding: 28px;
-      color: #94a3b8;
-      font-size: 13px;
-    }
-    @media (max-width: 600px) {
-      .header { padding: 18px 20px; }
-      .container { padding: 32px 16px 48px; }
-    }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+    .hidden { display: none !important; }
+
+    .header { background: linear-gradient(135deg, #0f2e1c 0%, #14532d 60%, #15803d 100%); color: #fff; padding: 22px 40px; display: flex; align-items: center; box-shadow: 0 4px 20px rgba(15, 46, 28, 0.3); }
+    .brand-row { display: flex; align-items: center; gap: 14px; }
+    .brand-tbs { font-weight: 900; font-size: 22px; letter-spacing: -0.5px; line-height: 1.1; }
+    .brand-tbs span { display: block; font-size: 9px; font-weight: 700; opacity: 0.75; letter-spacing: 1.2px; }
+    .brand-sep { width: 1px; height: 32px; background: rgba(255,255,255,0.3); }
+    .brand-title { font-weight: 800; font-size: 22px; }
+    .brand-title small { display: block; font-size: 12px; font-weight: 600; opacity: 0.85; margin-top: 2px; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 48px 24px 100px; }
+    .section-label { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.9px; margin-bottom: 20px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .card { background: #fff; border-radius: 18px; padding: 28px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 20px; transition: all 0.22s ease; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(20, 83, 45, 0.12); border-color: #bbf7d0; }
+    .card-top { display: flex; align-items: flex-start; gap: 16px; }
+    .card-icon { width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+    .icon-green { background: #dcfce7; } .icon-blue { background: #dbeafe; } .icon-yellow { background: #fef3c7; }
+    .icon-purple { background: #ede9fe; } .icon-red { background: #fee2e2; } .icon-gray { background: #f1f5f9; }
+    .card-title { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .card-desc { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .card-btn { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, var(--green-600), var(--green-500)); color: #fff; text-decoration: none; padding: 13px 18px; border-radius: 12px; font-weight: 700; font-size: 14.5px; transition: all 0.2s; }
+    .card-btn:hover { background: linear-gradient(135deg, var(--green-700), var(--green-600)); transform: scale(1.02); }
+    .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; font-size: 15px; }
+    .footer { text-align: center; padding: 28px; color: #94a3b8; font-size: 13px; }
+
+    /* Nút đăng nhập góc dưới bên trái */
+    .admin-btn { position: fixed; left: 16px; bottom: 16px; z-index: 50; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #334155; border: 1px solid var(--border); border-radius: 999px; padding: 9px 16px; font: 700 13.5px 'Inter', sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+    .admin-btn:hover { background: #f1f5f9; }
+    .admin-btn.on { background: var(--green-100); color: var(--green-900); border-color: #bbf7d0; }
+
+    /* Thanh quản trị */
+    .admin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 12px; padding: 12px 16px; margin-bottom: 22px; font-size: 14px; font-weight: 600; }
+    .admin-bar .spacer { flex: 1; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: #fff; color: var(--ink); border-radius: 9px; padding: 8px 14px; font: 700 14px 'Inter', sans-serif; cursor: pointer; }
+    .btn:hover { background: #f1f3f5; }
+    .btn-green { background: var(--green-600); border-color: var(--green-600); color: #fff; }
+    .btn-green:hover { background: var(--green-700); }
+    .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn-red:hover { background: #b91c1c; }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-sm { padding: 5px 10px; font-size: 13px; }
+    .card-admin { display: flex; gap: 6px; flex-wrap: wrap; border-top: 1px dashed var(--border); padding-top: 14px; }
+    .card.editing { border-color: var(--amb); }
+    .card-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .card-links a, .card-links span { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px; border-radius: 10px; border: 1.5px solid #fde68a; background: #fffbeb; color: #92400e; font: 700 13px 'Inter', sans-serif; text-decoration: none; text-align: center; }
+    .card-links a:hover { background: #fef3c7; }
+    .card-links span { opacity: .55; border-style: dashed; cursor: not-allowed; }
+
+    /* Modal */
+    .modal-ov { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal { background: #fff; border-radius: 16px; width: 100%; max-width: 460px; padding: 26px; box-shadow: 0 20px 60px rgba(0,0,0,.25); max-height: 92vh; overflow-y: auto; }
+    .modal h3 { font-size: 18px; margin-bottom: 14px; }
+    .modal label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 5px; }
+    .modal label .req { color: var(--red); }
+    .modal input, .modal select, .modal textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px; font: 15px 'Inter', sans-serif; background: #fafafa; outline: none; }
+    .modal input:focus, .modal select:focus, .modal textarea:focus { border-color: var(--green-600); background: #fff; }
+    .modal textarea { resize: vertical; min-height: 70px; }
+    .modal .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .modal .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+    .err { color: var(--red); font-size: 13.5px; font-weight: 600; margin-top: 10px; min-height: 18px; }
+
+    .toast { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 10px; font-size: 14.5px; font-weight: 600; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    .toast.ok { background: var(--green-700); } .toast.err { background: #b91c1c; }
+
+    @media (max-width: 600px) { .header { padding: 18px 20px; } .container { padding: 32px 16px 100px; } }
   </style>
 </head>
 <body>
@@ -167,66 +87,300 @@
     <div class="brand-row">
       <div class="brand-tbs">TBS<span>GROUP</span></div>
       <div class="brand-sep"></div>
-      <div class="brand-title">
-        HT.QLCL
-        <small>Hệ thống Quản lý Chất lượng</small>
-      </div>
+      <div class="brand-title">HT.QLCL<small>Hệ thống Quản lý Chất lượng</small></div>
     </div>
   </div>
 
   <div class="container">
     <div class="section-label">Ứng dụng</div>
 
-    <div class="cards">
-
-      <!-- Thư viện QLCL -->
-      <div class="card">
-        <div class="card-top">
-          <div class="card-icon icon-lib">📚</div>
-          <div>
-            <div class="card-title">Thư viện QLCL</div>
-            <div class="card-desc">Tiêu chuẩn, quy trình, biểu mẫu & tài liệu tham chiếu theo từng brand (SK · DP · WWW · RB)</div>
-          </div>
-        </div>
-        <a class="card-btn" href="https://script.google.com/macros/s/AKfycbwQ59nBbWT3rkPXKzCH8E3AfUTfm4pnHuYPXFnHEBc3AYaxKtz9_ZW1550oG2bbqdujOA/exec" target="_blank">
-          Vào App →
-        </a>
-      </div>
-
-      <!-- Gemba QLCL -->
-      <div class="card">
-        <div class="card-top">
-          <div class="card-icon icon-gemba">📊</div>
-          <div>
-            <div class="card-title">Gemba QLCL</div>
-            <div class="card-desc">Checklist 5S · MQAA · Micro-Pak · Kiểm sau QC — chấm, phát hành & theo dõi CAP</div>
-          </div>
-        </div>
-        <a class="card-btn" href="https://script.google.com/macros/s/AKfycbxjDeF2vAxCupSW58IaNU1XDMCLgV16FBQ9dLDMSdI8kpzs7TBwptoGadCwMWieTHGj/exec" target="_blank">
-          Vào App →
-        </a>
-      </div>
-
-      <!-- Data Studio -->
-      <div class="card">
-        <div class="card-top">
-          <div class="card-icon icon-ds">📈</div>
-          <div>
-            <div class="card-title">Dashboard HT.QLCL</div>
-            <div class="card-desc">Báo cáo tổng hợp & phân tích dữ liệu chất lượng theo thời gian thực</div>
-          </div>
-        </div>
-        <a class="card-btn" href="https://datastudio.google.com/reporting/a7aa24c3-7a20-4961-a3f9-49af77a139db" target="_blank">
-          Mở Dashboard →
-        </a>
-      </div>
-
+    <div id="adminBar" class="admin-bar hidden">
+      <span>🛠 Chế độ quản trị</span>
+      <span class="spacer"></span>
+      <a class="btn hidden" id="lnkPortalScript" target="_blank" rel="noopener" title="Apps Script của HT.QLCL">🧩 Data HT.QLCL</a>
+      <a class="btn hidden" id="lnkPortalSheet" target="_blank" rel="noopener" title="Google Sheet danh sách app">📄 Nguồn dữ liệu HT.QLCL</a>
+      <button class="btn" id="btnAdd">+ Thêm ứng dụng</button>
+      <button class="btn btn-green" id="btnSave">💾 Lưu thay đổi</button>
+      <button class="btn" id="btnCancel">Hủy thay đổi</button>
     </div>
+
+    <div class="cards" id="cards"></div>
   </div>
 
-  <div class="footer">
-    © 2026 HT.QLCL · TBS Group
-  </div>
+  <div class="footer">© 2026 HT.QLCL · TBS Group</div>
 
+  <button class="admin-btn" id="adminBtn">🔒 Đăng nhập</button>
+  <div id="modalRoot"></div>
+
+<script>
+/* ============================================================
+ * CẤU HÌNH — dán URL Web app (kết thúc bằng /exec) của Apps Script vào đây.
+ * Để trống thì trang vẫn chạy bằng danh sách mặc định bên dưới,
+ * nhưng chưa thể đăng nhập / sửa danh sách.
+ * ============================================================ */
+var API_URL = '';
+
+var DEFAULT_APPS = [
+  { ten: 'Thư viện QLCL', mota: 'Tiêu chuẩn, quy trình, biểu mẫu & tài liệu tham chiếu theo từng brand (SK · DP · WWW · RB)', icon: '📚', mau: 'green',
+    link: 'https://script.google.com/macros/s/AKfycbwQ59nBbWT3rkPXKzCH8E3AfUTfm4pnHuYPXFnHEBc3AYaxKtz9_ZW1550oG2bbqdujOA/exec', nut: 'Vào App →' },
+  { ten: 'Gemba QLCL', mota: 'Checklist 5S · MQAA · Micro-Pak · Kiểm sau QC — chấm, phát hành & theo dõi CAP', icon: '📊', mau: 'blue',
+    link: 'https://script.google.com/macros/s/AKfycbxjDeF2vAxCupSW58IaNU1XDMCLgV16FBQ9dLDMSdI8kpzs7TBwptoGadCwMWieTHGj/exec', nut: 'Vào App →' },
+  { ten: 'Dashboard HT.QLCL', mota: 'Báo cáo tổng hợp & phân tích dữ liệu chất lượng theo thời gian thực', icon: '📈', mau: 'yellow',
+    link: 'https://datastudio.google.com/reporting/a7aa24c3-7a20-4961-a3f9-49af77a139db', nut: 'Mở Dashboard →' }
+];
+var COLORS = [['green', 'Xanh lá'], ['blue', 'Xanh dương'], ['yellow', 'Vàng'], ['purple', 'Tím'], ['red', 'Đỏ'], ['gray', 'Xám']];
+var CACHE_KEY = 'htqlcl_apps_v1';
+
+var apps = [];          // danh sách đang hiển thị (và đang sửa khi admin)
+var admin = false;
+var portal = {};        // link chỉnh sửa của chính HT.QLCL (server chỉ trả cho admin)
+var adminPass = '';     // chỉ giữ trong bộ nhớ trang, không lưu ra đĩa
+var dirty = false;
+
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? u : '#'; }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function publicApps(list) {
+  return list.map(function (a) { return { ten: a.ten, mota: a.mota, icon: a.icon, mau: a.mau, link: a.link, nut: a.nut }; });
+}
+
+function toast(msg, type) {
+  var t = el('div', 'toast ' + (type || ''), msg);
+  document.body.appendChild(t);
+  setTimeout(function () { t.remove(); }, 3000);
+}
+
+/* ===================== HIỂN THỊ ===================== */
+function render() {
+  var box = $('cards');
+  box.innerHTML = '';
+  if (!apps.length) {
+    box.appendChild(el('div', 'empty', admin ? 'Chưa có ứng dụng nào. Bấm "+ Thêm ứng dụng".' : 'Chưa có ứng dụng nào.'));
+  }
+  apps.forEach(function (a, i) {
+    var card = el('div', 'card' + (admin ? ' editing' : ''));
+    var top = el('div', 'card-top');
+    top.appendChild(el('div', 'card-icon icon-' + (a.mau || 'green'), a.icon || '🔗'));
+    var info = el('div');
+    info.appendChild(el('div', 'card-title', a.ten));
+    info.appendChild(el('div', 'card-desc', a.mota || ''));
+    top.appendChild(info);
+    card.appendChild(top);
+
+    var link = el('a', 'card-btn', a.nut || 'Vào App →');
+    link.href = safeUrl(a.link);
+    link.target = '_blank';
+    link.rel = 'noopener';
+    card.appendChild(link);
+
+    if (admin) {
+      var links = el('div', 'card-links');
+      [['🧩 Data app', a.linkScript, 'Apps Script'], ['📄 Nguồn dữ liệu', a.linkSheet, 'Google Sheet']].forEach(function (x) {
+        if (x[1] && /^https?:\/\//i.test(x[1])) {
+          var la = el('a', null, x[0]); la.href = x[1]; la.target = '_blank'; la.rel = 'noopener'; la.title = 'Mở ' + x[2];
+          links.appendChild(la);
+        } else {
+          var ls = el('span', null, x[0]); ls.title = 'Chưa có link ' + x[2] + ' — bấm Sửa để thêm';
+          links.appendChild(ls);
+        }
+      });
+      card.appendChild(links);
+      var bar = el('div', 'card-admin');
+      var up = el('button', 'btn btn-sm', '▲'); up.title = 'Lên'; up.disabled = i === 0;
+      up.onclick = function () { move(i, -1); };
+      var dn = el('button', 'btn btn-sm', '▼'); dn.title = 'Xuống'; dn.disabled = i === apps.length - 1;
+      dn.onclick = function () { move(i, 1); };
+      var ed = el('button', 'btn btn-sm', '✏️ Sửa');
+      ed.onclick = function () { openEdit(i); };
+      var rm = el('button', 'btn btn-sm btn-red', '🗑 Xóa');
+      rm.onclick = function () {
+        if (confirm('Xóa ứng dụng "' + a.ten + '"?\n(Bấm "Lưu thay đổi" sau đó thì mới áp dụng cho mọi người)')) {
+          apps.splice(i, 1); dirty = true; render();
+        }
+      };
+      [up, dn, ed, rm].forEach(function (b) { bar.appendChild(b); });
+      card.appendChild(bar);
+    }
+    box.appendChild(card);
+  });
+
+  $('adminBar').classList.toggle('hidden', !admin);
+  [['lnkPortalScript', portal.script], ['lnkPortalSheet', portal.sheet]].forEach(function (x) {
+    var a = $(x[0]), ok = admin && x[1] && /^https?:\/\//i.test(x[1]);
+    a.classList.toggle('hidden', !ok);
+    if (ok) a.href = x[1];
+  });
+  var b = $('adminBtn');
+  b.textContent = admin ? '🔓 Thoát quản trị' : '🔒 Đăng nhập';
+  b.classList.toggle('on', admin);
+}
+
+function move(i, d) {
+  var j = i + d;
+  if (j < 0 || j >= apps.length) return;
+  var t = apps[i]; apps[i] = apps[j]; apps[j] = t;
+  dirty = true; render();
+}
+
+/* ===================== TẢI DANH SÁCH ===================== */
+function loadApps(done) {
+  var cached = null;
+  try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
+  if (!admin) { apps = Array.isArray(cached) ? cached : clone(DEFAULT_APPS); render(); }
+  if (!API_URL) { if (done) done(false); return; }
+  fetch(API_URL + (API_URL.indexOf('?') > -1 ? '&' : '?') + 'action=list')
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (j && j.ok && Array.isArray(j.apps)) {
+        apps = j.apps;
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(apps)); } catch (e) {}
+        dirty = false; render();
+        if (done) done(true);
+      } else if (done) done(false);
+    })
+    .catch(function () { if (done) done(false); });
+}
+
+function post(payload) {
+  // text/plain để tránh preflight CORS (Apps Script không xử lý OPTIONS)
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+    .then(function (r) { return r.json(); });
+}
+
+/* ===================== MODAL ===================== */
+function closeModal() { $('modalRoot').innerHTML = ''; }
+function openModal(title, bodyNodes, actionsNodes) {
+  var ov = el('div', 'modal-ov');
+  var m = el('div', 'modal');
+  m.appendChild(el('h3', null, title));
+  bodyNodes.forEach(function (n) { m.appendChild(n); });
+  var act = el('div', 'actions');
+  actionsNodes.forEach(function (n) { act.appendChild(n); });
+  m.appendChild(act);
+  ov.appendChild(m);
+  ov.addEventListener('mousedown', function (e) { if (e.target === ov) closeModal(); });
+  $('modalRoot').innerHTML = '';
+  $('modalRoot').appendChild(ov);
+  return m;
+}
+function field(labelText, input, required) {
+  var wrap = el('div');
+  var l = el('label', null, labelText);
+  if (required) { var s = el('span', 'req', ' *'); l.appendChild(s); }
+  wrap.appendChild(l); wrap.appendChild(input);
+  return wrap;
+}
+
+/* ----- Đăng nhập ----- */
+function openLogin() {
+  if (!API_URL) { toast('Chưa cấu hình API_URL trong index.html', 'err'); return; }
+  var pw = el('input'); pw.type = 'password'; pw.placeholder = 'Mật khẩu admin'; pw.autocomplete = 'current-password';
+  var err = el('div', 'err');
+  var cancel = el('button', 'btn', 'Hủy'); cancel.onclick = closeModal;
+  var ok = el('button', 'btn btn-green', 'Đăng nhập');
+  function submit() {
+    if (!pw.value) { err.textContent = 'Nhập mật khẩu.'; return; }
+    ok.disabled = true; err.textContent = '';
+    post({ action: 'login', password: pw.value })
+      .then(function (j) {
+        ok.disabled = false;
+        if (j && j.ok) {
+          admin = true; adminPass = pw.value; closeModal();
+          if (Array.isArray(j.apps)) apps = j.apps;
+          portal = j.portal || {};
+          dirty = false; render();
+          toast('Đã vào chế độ quản trị', 'ok');
+        } else { err.textContent = (j && j.error) || 'Đăng nhập thất bại.'; }
+      })
+      .catch(function () { ok.disabled = false; err.textContent = 'Không kết nối được máy chủ.'; });
+  }
+  ok.onclick = submit;
+  pw.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
+  openModal('Đăng nhập quản trị', [field('Mật khẩu', pw), err], [cancel, ok]);
+  pw.focus();
+}
+
+function logout() {
+  if (dirty && !confirm('Có thay đổi chưa lưu. Thoát và bỏ các thay đổi này?')) return;
+  admin = false; adminPass = ''; portal = {}; dirty = false;
+  loadApps();
+}
+
+/* ----- Thêm / Sửa app ----- */
+function openEdit(i) {
+  var isNew = i < 0;
+  var a = isNew ? { ten: '', mota: '', icon: '🔗', mau: 'green', link: '', nut: 'Vào App →', linkScript: '', linkSheet: '' } : apps[i];
+
+  var ten = el('input'); ten.value = a.ten; ten.maxLength = 80;
+  var mota = el('textarea'); mota.value = a.mota || ''; mota.maxLength = 300;
+  var icon = el('input'); icon.value = a.icon || '🔗'; icon.maxLength = 8;
+  var mau = el('select');
+  COLORS.forEach(function (c) { var o = el('option', null, c[1]); o.value = c[0]; if (c[0] === a.mau) o.selected = true; mau.appendChild(o); });
+  var link = el('input'); link.value = a.link || ''; link.placeholder = 'https://...';
+  var nut = el('input'); nut.value = a.nut || 'Vào App →'; nut.maxLength = 40;
+  var lScript = el('input'); lScript.value = a.linkScript || ''; lScript.placeholder = 'https://script.google.com/home/projects/.../edit';
+  var lSheet = el('input'); lSheet.value = a.linkSheet || ''; lSheet.placeholder = 'https://docs.google.com/spreadsheets/d/.../edit';
+  var err = el('div', 'err');
+
+  var row = el('div', 'row2');
+  row.appendChild(field('Biểu tượng (emoji)', icon));
+  row.appendChild(field('Màu nền biểu tượng', mau));
+
+  var cancel = el('button', 'btn', 'Hủy'); cancel.onclick = closeModal;
+  var ok = el('button', 'btn btn-green', isNew ? 'Thêm' : 'Cập nhật');
+  ok.onclick = function () {
+    if (!ten.value.trim()) { err.textContent = 'Nhập tên ứng dụng.'; return; }
+    if (!/^https?:\/\//i.test(link.value.trim())) { err.textContent = 'Link phải bắt đầu bằng http:// hoặc https://'; return; }
+    var okOpt = function (v) { return !v.trim() || /^https?:\/\//i.test(v.trim()); };
+    if (!okOpt(lScript.value) || !okOpt(lSheet.value)) { err.textContent = 'Link Data app / Nguồn dữ liệu phải bắt đầu bằng http:// hoặc https:// (hoặc để trống).'; return; }
+    var item = { ten: ten.value.trim(), mota: mota.value.trim(), icon: icon.value.trim() || '🔗', mau: mau.value, link: link.value.trim(), nut: nut.value.trim() || 'Vào App →', linkScript: lScript.value.trim(), linkSheet: lSheet.value.trim() };
+    if (isNew) apps.push(item); else apps[i] = item;
+    dirty = true; closeModal(); render();
+  };
+  openModal(isNew ? 'Thêm ứng dụng' : 'Sửa ứng dụng',
+    [field('Tên ứng dụng', ten, true), field('Mô tả', mota), row, field('Link ứng dụng', link, true), field('Chữ trên nút', nut), field('🧩 Link Data app (Apps Script editor) — chỉ admin thấy', lScript), field('📄 Link Nguồn dữ liệu (Google Sheet) — chỉ admin thấy', lSheet), err],
+    [cancel, ok]);
+  ten.focus();
+}
+
+/* ----- Lưu ----- */
+function saveAll() {
+  var btn = $('btnSave');
+  btn.disabled = true; btn.textContent = 'Đang lưu...';
+  post({ action: 'save', password: adminPass, apps: apps })
+    .then(function (j) {
+      btn.disabled = false; btn.textContent = '💾 Lưu thay đổi';
+      if (j && j.ok) {
+        apps = j.apps; dirty = false;
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(publicApps(apps))); } catch (e) {}
+        render(); toast('Đã lưu. Mọi người sẽ thấy danh sách mới.', 'ok');
+      } else { toast((j && j.error) || 'Lưu thất bại.', 'err'); }
+    })
+    .catch(function () { btn.disabled = false; btn.textContent = '💾 Lưu thay đổi'; toast('Không kết nối được máy chủ.', 'err'); });
+}
+
+/* ===================== SỰ KIỆN ===================== */
+$('adminBtn').onclick = function () { admin ? logout() : openLogin(); };
+$('btnAdd').onclick = function () { openEdit(-1); };
+$('btnSave').onclick = saveAll;
+$('btnCancel').onclick = function () {
+  if (dirty && !confirm('Bỏ các thay đổi chưa lưu?')) return;
+  post({ action: 'login', password: adminPass })
+    .then(function (j) {
+      if (j && j.ok && Array.isArray(j.apps)) { apps = j.apps; dirty = false; render(); toast('Đã tải lại danh sách', 'ok'); }
+      else toast((j && j.error) || 'Không tải lại được.', 'err');
+    })
+    .catch(function () { toast('Không kết nối được máy chủ.', 'err'); });
+};
+window.addEventListener('beforeunload', function (e) { if (admin && dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+loadApps();
+</script>
 </body>
 </html>
